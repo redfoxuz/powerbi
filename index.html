@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang='uz'>
+<head>
+  <meta charset='UTF-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+  <title>Power BI va DAX Online | Saddam Teacher</title>
+  <meta name='description' content='Power BI va DAX bo‘yicha bepul online qo‘llanma. Saddam Teacher bilan bosqichma-bosqich darslar, formulalar, amaliy loyihalar va cheat sheet.' />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    ::selection {
+      background: #4f46e5;
+      color: #0f172a;
+    }
+
+    .code-scrollbar::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .code-scrollbar::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+  </style>
+
+  <script src='https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4'></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#312e81'
+            },
+            accent: {
+              500: '#22c55e',
+              600: '#16a34a'
+            },
+            dark: '#020617'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class='bg-slate-50 text-slate-900 antialiased'>
+  <!-- Header / Navbar -->
+  <header class='sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur'>
+    <div class='mx-auto flex max-w-6xl items-center justify-between px-4 py-3'>
+      <!-- Logo -->
+      <a href='#boshlash' class='flex items-center gap-3'>
+        <div class='flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-primary-600 to-accent-500 text-lg font-extrabold text-white shadow-lg shadow-primary-500/40'>
+          ST
+        </div>
+        <div class='leading-tight'>
+          <div class='text-sm font-semibold tracking-tight text-slate-900'>Saddam Teacher</div>
+          <div class='text-xs text-slate-500'>Power BI &amp; DAX Academy</div>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class='hidden items-center gap-6 text-xs font-medium text-slate-600 md:flex'>
+        <a href='#boshlash' class='hover:text-primary-600' data-nav-link>Boshlash</a>
+        <a href='#powerbi-asoslari' class='hover:text-primary-600' data-nav-link>Power BI asoslari</a>
+        <a href='#power-query' class='hover:text-primary-600' data-nav-link>Power Query</a>
+        <a href='#model' class='hover:text-primary-600' data-nav-link>Model va munosabatlar</a>
+        <a href='#dax' class='hover:text-primary-600' data-nav-link>DAX formulalar</a>
+        <a href='#vizual' class='hover:text-primary-600' data-nav-link>Vizualizatsiya</a>
+        <a href='#loyihalar' class='hover:text-primary-600' data-nav-link>Loyihalar</a>
+        <a href='#quiz' class='hover:text-primary-600' data-nav-link>Mini test</a>
+      </nav>
+
+      <!-- Mobile button -->
+      <button id='mobile-nav-toggle' class='inline-flex items-center justify-center rounded-lg border border-slate-200 px-2 py-1 text-slate-600 hover:bg-slate-100 md:hidden' aria-label='Menyuni ochish'>
+        <svg xmlns='http://www.w3.org/2000/svg' class='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+          <path stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M4 6h16M4 12h16M4 18h16' />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile nav -->
+    <nav id='mobile-nav' class='hidden border-t border-slate-200 bg-white md:hidden'>
+      <div class='mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 text-sm font-medium text-slate-700'>
+        <a href='#boshlash' class='rounded-md px-2 py-1 hover:bg-slate-100' data-nav-link>Boshlash</a>
+        <a href='#powerbi-asoslari' class='rounded-md px-2 py-1 hover:bg-slate-100' data-nav-link>Power BI asoslari</a>
+        <a href='#power-query' class='rounded-md px-2 py-1 hover:bg-slate-100' data-nav-link>Power Query</a>
+        <a href='#model' class='rounded-md px-2 py-1 hover:bg-slate-100' data-nav-link>Model va munosabatlar</a>
+        <a href='#dax' class='rounded-md px-2 py-1 hover:bg-slate-100' data-nav-link>DAX formulalar</a>
+        <a href='#vizual' class='rounded-md px-2 py-1 hover:bg-slate-100' data-nav-link>Vizualizatsiya</a>
+        <a href='#loyihalar' class='rounded-md px-2 py-1 hover:bg-slate-100' data-nav-link>Loyihalar</a>
+        <a href='#cheatsheet' class='rounded-md px-2 py-1 hover:bg-slate-100' data-nav-link>Cheat sheet</a>
+        <a href='#faq' class='rounded-md px-2 py-1 hover:bg-slate-100' data-nav-link>FAQ</a>
+        <a href='#quiz' class='rounded-md px-2 py-1 hover:bg-slate-100' data-nav-link>Mini test</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class='mx-auto max-w-6xl px-4 pb-16 pt-8 md:pt-10'>
+    <!-- Hero / Intro -->
+    <section id='boshlash' class='mb-16 scroll-mt-24'>
+      <div class='grid gap-10 md:grid-cols-2 md:items-center'>
+        <div>
+          <span class='inline-flex items-center gap-2 rounded-full border border-primary-100 bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700'>
+            <span class='h-1.5 w-1.5 rounded-full bg-primary-500'></span>
+            Power BI va DAX bepul o‘quv sahifasi
+          </span>
+          <h1 class='mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl'>
+            Power BI va DAX ni noldan <span class='text-primary-600'>Saddam Teacher</span> bilan o‘rganing
+          </h1>
+          <p class='mt-4 text-sm text-slate-600 sm:text-base'>
+            Bu sahifa Power BI va DAX ni bosqichma-bosqich, sodda tilda, amaliy misollar bilan o‘rgatish uchun tayyorlangan. Birinchi qadamdan boshlab professional darajadagi dashboardgacha bo‘lgan butun yo‘lni shu yerda ko‘rasiz.
+          </p>
+
+          <div class='mt-6 grid gap-4 text-sm text-slate-700 sm:grid-cols-2'>
+            <div class='rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'>
+              <div class='text-xs font-semibold uppercase tracking-wide text-primary-600'>O‘quv yo‘li</div>
+              <ul class='mt-2 space-y-1 text-xs sm:text-sm'>
+                <li>1. Power BI interfeysi va asosiy tushunchalar</li>
+                <li>2. Power Query bilan tozalash va transformatsiya</li>
+                <li>3. Data model, munosabatlar, yulduzcha sxema</li>
+                <li>4. DAX asosiy funksiyalar va measures</li>
+                <li>5. Vizualizatsiyalar va storytelling</li>
+                <li>6. Amaliy loyihalar va optimizatsiya</li>
+              </ul>
+            </div>
+            <div class='rounded-2xl border border-emerald-100 bg-emerald-50 p-4 shadow-sm'>
+              <div class='text-xs font-semibold uppercase tracking-wide text-emerald-700'>Bu sahifadan qanday foydalanasiz</div>
+              <ul class='mt-2 space-y-1 text-xs sm:text-sm'>
+                <li>⬇ Bo‘limlarni tartib bilan o‘qing</li>
+                <li>📝 DAX formulalarni qayta yozib ko‘ring</li>
+                <li>✅ Mini testdan o‘ting va o‘zingizni tekshiring</li>
+                <li>⭐ Qiziq bo‘lgan joylarni bookmark qilib qo‘ying</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Qisqa overview karta -->
+        <div class='space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6'>
+          <div class='flex items-center justify-between gap-4'>
+            <div>
+              <p class='text-xs font-semibold uppercase tracking-wide text-primary-600'>Power BI o‘quv xaritasi</p>
+              <p class='mt-1 text-sm text-slate-700'>Eng muhim mavzular bitta sahifada jamlangan. Har bir blokni tugatganingizda yonidan belgi qo‘yib boring.</p>
+            </div>
+            <div class='hidden text-right text-xs text-slate-500 sm:block'>
+              <p>Taxminiy umumiy vaqt:</p>
+              <p class='text-lg font-bold text-slate-900'>15+ soat</p>
+            </div>
+          </div>
+
+          <ol class='mt-4 space-y-3 text-xs sm:text-sm'>
+            <li class='flex items-start gap-3'>
+              <span class='mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-700'>1</span>
+              <div>
+                <p class='font-semibold text-slate-900'>Power BI asoslari</p>
+                <p class='text-slate-600'>Interfeys, komponentlar, data manbalari, asosiy tushunchalar.</p>
+              </div>
+            </li>
+            <li class='flex items-start gap-3'>
+              <span class='mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-700'>2</span>
+              <div>
+                <p class='font-semibold text-slate-900'>Power Query</p>
+                <p class='text-slate-600'>Tozalash, birlashtirish, ustun qo‘shish, M tili mantig‘i.</p>
+              </div>
+            </li>
+            <li class='flex items-start gap-3'>
+              <span class='mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-700'>3</span>
+              <div>
+                <p class='font-semibold text-slate-900'>Data modellash</p>
+                <p class='text-slate-600'>Fact va dimension, munosabatlar, yulduzcha sxemasi.</p>
+              </div>
+            </li>
+            <li class='flex items-start gap-3'>
+              <span class='mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-700'>4</span>
+              <div>
+                <p class='font-semibold text-slate-900'>DAX formulalar</p>
+                <p class='text-slate-600'>Calculated column, measure, filter konteksti, asosiy funksiyalar.</p>
+              </div>
+            </li>
+            <li class='flex items-start gap-3'>
+              <span class='mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-700'>5</span>
+              <div>
+                <p class='font-semibold text-slate-900'>Vizualizatsiya</p>
+                <p class='text-slate-600'>Grafiklar, dizayn qoidalari, ranglar, interaktivlik.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class='mt-4 flex flex-col gap-3 border-t border-dashed border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between'>
+            <div class='flex items-center gap-2 text-xs text-slate-500'>
+              <span class='inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-xs font-semibold text-emerald-700'>i</span>
+              <span>Oldindan Excel bilimi bo‘lishi foydali, lekin majburiy emas.</span>
+            </div>
+            <a href='#powerbi-asoslari' class='inline-flex items-center justify-center rounded-full bg-primary-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-primary-700'>
+              O‘qishni boshlash
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qidiruv va tez navigatsiya -->
+    <section class='mb-16 scroll-mt-24'>
+      <div class='grid gap-6 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-[2fr,1.3fr] sm:p-6'>
+        <div>
+          <h2 class='text-base font-semibold text-slate-900 sm:text-lg'>
+            Mavzular bo‘yicha qidiruv
+          </h2>
+          <p class='mt-2 text-xs text-slate-600 sm:text-sm'>
+            Qaysi mavzu sizni qiziqtirsa shu so‘zni kiriting. Masalan: filter konteksti, time intelligence, relationship, star schema va hokazo.
+          </p>
+          <div class='mt-3 flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm'>
+            <svg xmlns='http://www.w3.org/2000/svg' class='h-4 w-4 text-slate-400' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+              <path stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M21 21l-4.35-4.35M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z' />
+            </svg>
+            <input id='topic-search' type='text' placeholder='Masalan: calculate, filter, relationship...' class='h-7 w-full bg-transparent text-xs outline-none placeholder:text-slate-400 sm:h-8 sm:text-sm' />
+          </div>
+          <p class='mt-1 text-[11px] text-slate-500 sm:text-xs'>Qidiruv faqat pastdagi mini konspekt kartalari bo‘yicha ishlaydi.</p>
+        </div>
+        <div>
+          <p class='text-xs font-semibold uppercase tracking-wide text-slate-500'>Mini konspektlar</p>
+          <div id='topic-list' class='mt-2 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2 sm:text-[13px]'>
+            <button class='topic-pill rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left hover:border-primary-200 hover:bg-primary-50' data-topic='power bi desktop interfeys ribbon fields filter panel'>
+              Power BI Desktop interfeysi
+            </button>
+            <button class='topic-pill rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left hover:border-primary-200 hover:bg-primary-50' data-topic='data source connect excel sql csv folder'>
+              Data source (Excel, SQL, CSV...)
+            </button>
+            <button class='topic-pill rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left hover:border-primary-200 hover:bg-primary-50' data-topic='power query transform clean merge append group by'>
+              Power Query transformatsiyalar
+            </button>
+            <button class='topic-pill rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left hover:border-primary-200 hover:bg-primary-50' data-topic='star schema fact dimension relationship one to many'>
+              Yulduzcha sxemasi va munosabatlar
+            </button>
+            <button class='topic-pill rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left hover:border-primary-200 hover:bg-primary-50' data-topic='dax measure calculated column row context filter context'>
+              DAX: measure va calculated column
+            </button>
+            <button class='topic-pill rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left hover:border-primary-200 hover:bg-primary-50' data-topic='calculate filter all context override'>
+              CALCULATE va filter konteksti
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Power BI Asoslari -->
+    <section id='powerbi-asoslari' class='mb-16 scroll-mt-24'>
+      <h2 class='text-xl font-bold text-slate-900 sm:text-2xl'>Power BI asoslari</h2>
+      <p class='mt-2 text-sm text-slate-600'>
+        Power BI bu Microsoftning biznes analitika platformasi bo‘lib, ma‘lumotlarni ulash, tozalash, tahlil qilish va chiroyli dashboardlar ko‘rinishida taqdim etishga yordam beradi.
+      </p>
+
+      <div class='mt-5 grid gap-5 md:grid-cols-3'>
+        <!-- Komponentlar -->
+        <div class='rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'>
+          <h3 class='text-sm font-semibold text-slate-900'>Power BI asosiy komponentlari</h3>
+          <ul class='mt-2 space-y-1.5 text-xs text-slate-700'>
+            <li><span class='font-semibold'>Power BI Desktop</span> – report va data model yaratish (kompyuter dasturi).</li>
+            <li><span class='font-semibold'>Power BI Service</span> – onlayn xizmat. Dashboardlar va reportlarni baham ko‘rish.</li>
+            <li><span class='font-semibold'>Power BI Mobile</span> – telefon ilovasi. Reportlarni ko‘rish uchun.</li>
+            <li><span class='font-semibold'>Gateway</span> – lokal ma‘lumotlarni onlayn servisega ulash uchun ko‘prik.</li>
+          </ul>
+        </div>
+
+        <!-- Oddiy ish jarayoni -->
+        <div class='rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'>
+          <h3 class='text-sm font-semibold text-slate-900'>Oddiy ish jarayoni (workflow)</h3>
+          <ol class='mt-2 space-y-1.5 text-xs text-slate-700'>
+            <li>1. Data manbaga ulanish (Excel, SQL, CSV va hokazo).</li>
+            <li>2. Power Query da tozalash va tayyorlash.</li>
+            <li>3. Model oynasida munosabatlar va yulduzcha sxemani sozlash.</li>
+            <li>4. DAX yordamida calculated column va measurelar yozish.</li>
+            <li>5. Report oynasida vizualizatsiyalar yaratish.</li>
+            <li>6. Power BI Service ga publish qilish va ulashish.</li>
+          </ol>
+        </div>
+
+        <!-- Amaliy tavsiyalar -->
+        <div class='rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4 shadow-sm'>
+          <h3 class='text-sm font-semibold text-emerald-900'>Boshlovchilar uchun 5 ta muhim maslahat</h3>
+          <ul class='mt-2 space-y-1.5 text-xs text-emerald-900'>
+            <li>✔ Har doim data modelni soddaroq va tushunarli qilib tuzing.</li>
+            <li>✔ Asosiy hisob-kitoblarni measure sifatida yozing, calculated column emas.</li>
+            <li>✔ Fayl nomi, jadval nomi va ustun nomlarida tartibga rioya qiling.</li>
+            <li>✔ Har bir measure uchun izoh (description) qo‘shib boring.</li>
+            <li>✔ Tez-tez faylingizni saqlab turing, versiya nomlari bilan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Klaviatura qisqa tugmalar -->
+      <div class='mt-6 rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-700 shadow-sm sm:text-sm'>
+        <p class='mb-2 text-[13px] font-semibold text-slate-900 sm:text-sm'>Foydali klaviatura qisqa tugmalari (Power BI Desktop)</p>
+        <div class='grid gap-2 md:grid-cols-2'>
+          <ul class='space-y-1'>
+            <li><span class='font-semibold'>Ctrl + S</span> – saqlash.</li>
+            <li><span class='font-semibold'>Ctrl + Z</span> – orqaga qaytarish.</li>
+            <li><span class='font-semibold'>Ctrl + Shift + Z</span> – qayta bajarish.</li>
+            <li><span class='font-semibold'>Ctrl + C / Ctrl + V</span> – vizualni nusxalash va joylash.</li>
+          </ul>
+          <ul class='space-y-1'>
+            <li><span class='font-semibold'>Ctrl + R</span> – formatni nusxalash (Format painter).</li>
+            <li><span class='font-semibold'>Ctrl + G</span> – obyektlarni guruhlash.</li>
+            <li><span class='font-semibold'>F5</span> – prezentatsiya rejimida ko‘rish (Full screen).</li>
+            <li><span class='font-semibold'>Alt + Shift + B</span> – bookmarks panelini ochish (agar sozlangan bo‘lsa).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Power Query -->
+    <section id='power-query' class='mb-16 scroll-mt-24'>
+      <div class='flex items-center justify-between gap-4'>
+        <h2 class='text-xl font-bold text-slate-900 sm:text-2xl'>Power Query: ma‘lumotlarni tayyorlash</h2>
+        <span class='hidden rounded-full bg-slate-900 px-3 py-1 text-[11px] font-medium text-slate-100 sm:inline-flex'>Extract • Transform • Load</span>
+      </div>
+      <p class='mt-2 text-sm text-slate-600'>
+        Power Query bu ETL (Extract, Transform, Load) vositasi bo‘lib, ma‘lumotlarni tozalash va qayta ishlash uchun ishlatiladi. Asosiy qoidaga e‘tibor bering: kiruvchi ma‘lumot qanchalik toza bo‘lsa, dashboard shunchalik ishonchli bo‘ladi.
+      </p>
+
+      <div class='mt-5 grid gap-5 md:grid-cols-[1.6fr,1.4fr]'>
+        <div class='space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'>
+          <h3 class='text-sm font-semibold text-slate-900'>Eng ko‘p ishlatiladigan transformatsiyalar</h3>
+          <ul class='mt-2 space-y-1.5 text-xs text-slate-700'>
+            <li><span class='font-semibold'>Use first row as headers</span> – birinchi qatorni sarlavha qilish.</li>
+            <li><span class='font-semibold'>Split column</span> – bitta ustunni bir nechtaga bo‘lish (masalan, sana ustunini yil, oy, kun).</li>
+            <li><span class='font-semibold'>Remove duplicates</span> – takroriy qatorlarni olib tashlash.</li>
+            <li><span class='font-semibold'>Merge queries</span> – jadvalni kalit ustun bo‘yicha birlashtirish (join).</li>
+            <li><span class='font-semibold'>Append queries</span> – bir xil tuzilmadagi jadvallarni ustma-ust qo‘shish (union).</li>
+            <li><span class='font-semibold'>Group by</span> – ma‘lumotlarni guruhlash va yig‘indi, o‘rtacha kabi hisob-kitoblar.</li>
+          </ul>
+
+          <div class='rounded-xl bg-slate-50 p-3 text-xs text-slate-700'>
+            <p class='mb-1 font-semibold text-slate-900'>Qoidalar</p>
+            <ul class='list-disc space-y-1 pl-4'>
+              <li>Har bir transformatsiya step sifatida saqlanadi – kerak bo‘lsa istalgan payt orqaga qaytish mumkin.</li>
+              <li>Step nomlarini tushunarli qilib qayta nomlang (masalan: Rename columns, Filter last 3 years).</li>
+              <li>Power Query da bajarish mumkin bo‘lgan ishni DAX da qilmaslikka harakat qiling.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class='space-y-3 rounded-2xl border border-slate-200 bg-slate-900 p-4 text-xs text-slate-100 shadow-sm'>
+          <p class='text-[13px] font-semibold text-emerald-300'>M tiliga oddiy misol (Power Query formulasiga asos bo‘lgan til)</p>
+          <pre class='code-scrollbar mt-2 overflow-x-auto rounded-xl bg-slate-950/60 p-3 text-[11px] leading-relaxed'><code>
+let
+    Manba = Excel.Workbook(File.Contents('C:/Data/Sales.xlsx'), null, true),
+    Jadval = Manba{[Name='Sales']}[Data],
+    BoshSarlavha = Table.PromoteHeaders(Jadval, [PromoteAllScalars=true]),
+    YilFilter = Table.SelectRows(BoshSarlavha, each [Year] &gt;= 2021),
+    TozaNatija = Table.RemoveColumns(YilFilter, {'ExtraColumn'})
+in
+    TozaNatija
+          </code></pre>
+          <p class='mt-2 text-[11px] text-slate-300'>
+            M kodini yodlash shart emas, lekin step nomlari orqali qanday amallar ketma-ket bajarayotganingizni tushunib borish juda muhim.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Model va munosabatlar -->
+    <section id='model' class='mb-16 scroll-mt-24'>
+      <h2 class='text-xl font-bold text-slate-900 sm:text-2xl'>Data model va munosabatlar</h2>
+      <p class='mt-2 text-sm text-slate-600'>
+        Kuchli dashboardning yuragi bu yaxshi tuzilgan data modeldir. Power BI da odatda yulduzcha (star) sxema ishlatiladi: bitta yoki bir nechta fact jadval, atrofida esa dimension jadvallar bo‘ladi.
+      </p>
+
+      <div class='mt-5 grid gap-5 md:grid-cols-[1.7fr,1.3fr]'>
+        <div class='space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'>
+          <h3 class='text-sm font-semibold text-slate-900'>Fact va Dimension jadvallar</h3>
+          <div class='grid gap-4 text-xs text-slate-700 sm:grid-cols-2'>
+            <div class='rounded-xl bg-slate-50 p-3'>
+              <p class='font-semibold text-slate-900'>Fact jadval</p>
+              <ul class='mt-1 space-y-1'>
+                <li>Yig‘iladigan raqamlar (SalesAmount, Quantity, Cost va hokazo).</li>
+                <li>Ko‘pincha juda ko‘p qator bo‘ladi (millionlab yozuvlar ham bo‘lishi mumkin).</li>
+                <li>Masalan: Sales, Orders, Transactions.</li>
+              </ul>
+            </div>
+            <div class='rounded-xl bg-slate-50 p-3'>
+              <p class='font-semibold text-slate-900'>Dimension jadval</p>
+              <ul class='mt-1 space-y-1'>
+                <li>Tavsiflovchi ma‘lumotlar (ProductName, CustomerName, Region va hokazo).</li>
+                <li>Kamroq qator bo‘ladi, lekin ko‘proq ustun.</li>
+                <li>Masalan: DimDate, DimProduct, DimCustomer.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class='rounded-xl bg-slate-50 p-3 text-xs text-slate-700'>
+            <p class='mb-1 font-semibold text-slate-900'>Munosabatlar (Relationships)</p>
+            <ul class='list-disc space-y-1 pl-4'>
+              <li><span class='font-semibold'>One-to-many</span> – eng ko‘p ishlatiladigan tur. Dimension dan fact ga yo‘nalgan.</li>
+              <li><span class='font-semibold'>Many-to-many</span> – imkon qadar kam ishlating. Agar kerak bo‘lsa bridge jadval orqali hal qiling.</li>
+              <li><span class='font-semibold'>Single direction</span> – filter ko‘pincha dimensiondan factga borishi kerak.</li>
+              <li><span class='font-semibold'>Bi-directional</span> – faqat zarur bo‘lganda va juda ehtiyot bilan.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class='space-y-3 rounded-2xl border border-primary-100 bg-primary-50/60 p-4 text-xs text-slate-800 shadow-sm'>
+          <p class='text-[13px] font-semibold text-primary-900'>Ideal yulduzcha model misoli</p>
+          <ul class='mt-1 space-y-1.5'>
+            <li><span class='font-semibold'>FactSales</span> – har bir savdo tranzaksiyasi.</li>
+            <li><span class='font-semibold'>DimDate</span> – har bir sana haqida ma‘lumot (yil, oy, hafta...).</li>
+            <li><span class='font-semibold'>DimCustomer</span> – mijoz haqida ma‘lumot.</li>
+            <li><span class='font-semibold'>DimProduct</span> – mahsulot haqida ma‘lumot.</li>
+            <li><span class='font-semibold'>DimRegion</span> – hudud, shahar, mamlakat.</li>
+          </ul>
+          <p class='mt-2 text-[11px] text-slate-700'>
+            Bu modelda barcha dimension jadvallar faqat FactSales bilan bog‘langan bo‘ladi. Dimensiondan dimensionga to‘g‘ridan-to‘g‘ri ulanishdan iloji boricha qoching.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAX -->
+    <section id='dax' class='mb-16 scroll-mt-24'>
+      <div class='flex items-center justify-between gap-4'>
+        <h2 class='text-xl font-bold text-slate-900 sm:text-2xl'>DAX formulalar: hisob-kitob miyasini chuqur o‘rganish</h2>
+        <span class='hidden rounded-full bg-primary-600 px-3 py-1 text-[11px] font-medium text-primary-50 sm:inline-flex'>
+          Data Analysis Expressions
+        </span>
+      </div>
+      <p class='mt-2 text-sm text-slate-600'>
+        DAX (Data Analysis Expressions) bu Power BI da hisob-kitoblar yozish uchun ishlatiladigan formula tili. Eng muhim tushunchalar: row konteksti, filter konteksti, CALCULATE funksiyasi, iterator funksiyalar (SUMX, AVERAGEX...) va VAR bilan ishlash.
+      </p>
+
+      <div class='mt-5 grid gap-5 md:grid-cols-[1.7fr,1.3fr]'>
+        <!-- Asosiy tushunchalar va misollar -->
+        <div class='space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'>
+          <h3 class='text-sm font-semibold text-slate-900'>Calculated column vs Measure</h3>
+          <div class='grid gap-4 text-xs text-slate-700 sm:grid-cols-2'>
+            <div class='rounded-xl bg-slate-50 p-3'>
+              <p class='font-semibold text-slate-900'>Calculated column</p>
+              <ul class='mt-1 space-y-1'>
+                <li>Har bir qator uchun alohida hisoblanadi.</li>
+                <li>Natija jadvalda saqlanadi (fayl hajmini oshiradi).</li>
+                <li>Ko‘proq kategoriyalar, bayroqlar, statuslar yaratish uchun.</li>
+              </ul>
+            </div>
+            <div class='rounded-xl bg-slate-50 p-3'>
+              <p class='font-semibold text-slate-900'>Measure</p>
+              <ul class='mt-1 space-y-1'>
+                <li>Filtrlar va vizuallarga qarab dinamik hisoblanadi.</li>
+                <li>Natija saqlanmaydi, kerak bo‘lganda hisoblanadi.</li>
+                <li>Asosiy yig‘indi, foiz, o‘rtacha va boshqa hisoblar uchun.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class='rounded-xl bg-slate-900 p-3 text-[11px] text-slate-100'>
+            <p class='font-semibold text-emerald-300'>Oddiy DAX measure misollari</p>
+            <pre class='code-scrollbar mt-2 overflow-x-auto rounded-lg bg-slate-950/60 p-3'><code>
+Total Sales = SUM ( 'FactSales'[SalesAmount] )
+
+Total Quantity = SUM ( 'FactSales'[Quantity] )
+
+Average Price = DIVIDE ( [Total Sales], [Total Quantity] )
+
+Sales LY = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'DimDate'[Date] ) )
+
+Sales Last 30 Days = 
+CALCULATE (
+    [Total Sales],
+    DATESINPERIOD ( 'DimDate'[Date], MAX ( 'DimDate'[Date] ), -30, DAY )
+)
+            </code></pre>
+          </div>
+        </div>
+
+        <!-- Filter konteksti -->
+        <div class='space-y-3 rounded-2xl border border-primary-100 bg-primary-50/60 p-4 text-xs text-slate-800 shadow-sm'>
+          <p class='text-[13px] font-semibold text-primary-900'>Filter konteksti va CALCULATE</p>
+          <p class='text-slate-800'>
+            Filter konteksti deganda ayni paytda qaysi satrlar hisob-kitobga kirayotgani nazarda tutiladi. Slicer, vizual, sahifa filtrlari hammasi filter kontekstini o‘zgartiradi.
+          </p>
+          <p class='mt-1 font-semibold text-slate-900'>CALCULATE nima qiladi?</p>
+          <ul class='mt-1 space-y-1.5'>
+            <li>• Joriy filter kontekstini oladi.</li>
+            <li>• Siz bergan qo‘shimcha filtrlarni qo‘shadi yoki mavjudini almashtiradi.</li>
+            <li>• Yangi filter kontekstida ichidagi ifodani qayta hisoblaydi.</li>
+          </ul>
+
+          <pre class='code-scrollbar mt-2 overflow-x-auto rounded-lg bg-slate-900/90 p-3 text-[11px] text-emerald-100'><code>
+Sales All Regions = 
+CALCULATE ( [Total Sales], ALL ( 'DimRegion' ) )
+
+Sales West Only = 
+CALCULATE ( [Total Sales], 'DimRegion'[RegionName] = "West" )
+          </code></pre>
+          <p class='mt-1 text-[11px] text-slate-700'>
+            Birinchi measure barcha region filtrlarini bekor qiladi, ikkinchisi esa faqat West regionni hisoblaydi.
+          </p>
+        </div>
+      </div>
+
+      <!-- DAX funksiyalarini kategoriyalar bo‘yicha -->
+      <div class='mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'>
+        <p class='text-sm font-semibold text-slate-900'>Eng ko‘p ishlatiladigan DAX funksiyalar (kategoriyalar bo‘yicha)</p>
+        <div class='mt-3 grid gap-4 text-xs text-slate-700 md:grid-cols-2 lg:grid-cols-4'>
+          <div class='rounded-xl bg-slate-50 p-3'>
+            <p class='mb-1 text-[13px] font-semibold text-slate-900'>Aggregratsiya funksiyalari</p>
+            <ul class='space-y-1'>
+              <li><span class='font-semibold'>SUM</span> – yig‘indi.</li>
+              <li><span class='font-semibold'>AVERAGE</span> – o‘rtacha qiymat.</li>
+              <li><span class='font-semibold'>MIN, MAX</span> – eng kichik va eng katta qiymat.</li>
+              <li><span class='font-semibold'>COUNTROWS</span> – qatorlar soni.</li>
+              <li><span class='font-semibold'>DISTINCTCOUNT</span> – noyob qiymatlar soni.</li>
+            </ul>
+          </div>
+
+          <div class='rounded-xl bg-slate-50 p-3'>
+            <p class='mb-1 text-[13px] font-semibold text-slate-900'>Filter va kontekst funksiyalari</p>
+            <ul class='space-y-1'>
+              <li><span class='font-semibold'>CALCULATE</span> – filter kontekstini o‘zgartirish.</li>
+              <li><span class='font-semibold'>FILTER</span> – shart bo‘yicha qatorlarni tanlash.</li>
+              <li><span class='font-semibold'>ALL</span> – barcha filtrlarni olib tashlash.</li>
+              <li><span class='font-semibold'>ALLEXCEPT</span> – ba‘zi ustunlar filtrini qoldirib, qolganini olib tashlash.</li>
+              <li><span class='font-semibold'>VALUES</span> – ustunning noyob qiymatlari.</li>
+            </ul>
+          </div>
+
+          <div class='rounded-xl bg-slate-50 p-3'>
+            <p class='mb-1 text-[13px] font-semibold text-slate-900'>Time intelligence funksiyalari</p>
+            <ul class='space-y-1'>
+              <li><span class='font-semibold'>SAMEPERIODLASTYEAR</span> – o‘tgan yilning xuddi shu davri.</li>
+              <li><span class='font-semibold'>DATEADD</span> – sanani berilgan muddatga siljitish.</li>
+              <li><span class='font-semibold'>TOTALYTD</span> – yil boshidan hozirgacha bo‘lgan yig‘indi.</li>
+              <li><span class='font-semibold'>DATESINPERIOD</span> – ma‘lum muddat ichidagi sanalar to‘plami.</li>
+            </ul>
+          </div>
+
+          <div class='rounded-xl bg-slate-50 p-3'>
+            <p class='mb-1 text-[13px] font-semibold text-slate-900'>Matn va mantiq funksiyalari</p>
+            <ul class='space-y-1'>
+              <li><span class='font-semibold'>CONCATENATE</span> – matnlarni qo‘shish.</li>
+              <li><span class='font-semibold'>FORMAT</span> – natijani belgilangan formatda chiqarish.</li>
+              <li><span class='font-semibold'>IF</span> – shartli ifoda.</li>
+              <li><span class='font-semibold'>SWITCH</span> – bir nechta holat bilan ishlash.</li>
+              <li><span class='font-semibold'>AND, OR</span> – mantiqiy operatorlar.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row vs filter konteksti -->
+      <div class='mt-6 grid gap-5 rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-700 shadow-sm md:grid-cols-[1.4fr,1.6fr]'>
+        <div class='space-y-2'>
+          <p class='text-sm font-semibold text-slate-900'>Row konteksti va filter konteksti farqi</p>
+          <p><span class='font-semibold'>Row konteksti</span> – jadvaldagi har bir qatorni alohida ko‘rib chiqish holati. Calculated column yozganda har bir satrda alohida row konteksti bo‘ladi.</p>
+          <p><span class='font-semibold'>Filter konteksti</span> – ayni paytda hisob-kitobga kirayotgan satrlarni belgilaydigan filtrlar to‘plami. Slicerlar, vizuallar, sahifa filtrlari – barchasi filter kontekstini o‘zgartiradi.</p>
+          <ul class='mt-1 list-disc space-y-1 pl-4'>
+            <li>Measurelar har doim <span class='font-semibold'>filter kontekstida</span> ishlaydi.</li>
+            <li>Calculated columnlar esa asosan <span class='font-semibold'>row kontekstida</span> ishlaydi.</li>
+            <li>CALCULATE funksiyasi row kontekstini filter kontekstiga aylantirishi mumkin (context transition).</li>
+          </ul>
+        </div>
+        <div class='rounded-xl bg-slate-50 p-3'>
+          <p class='mb-1 text-[13px] font-semibold text-slate-900'>Oddiy misol</p>
+          <p>Faraz qilamiz, <span class='font-semibold'>FactSales</span> jadvalida quyidagi ustunlar bor: Quantity, UnitPrice.</p>
+          <pre class='code-scrollbar mt-2 overflow-x-auto rounded-lg bg-slate-900/90 p-3 text-[11px] text-emerald-100'><code>
+Line Total (column) = 
+'FactSales'[Quantity] * 'FactSales'[UnitPrice]
+
+Total Sales (measure) =
+SUM ( 'FactSales'[Line Total] )
+          </code></pre>
+          <p class='mt-2 text-[11px] text-slate-700'>
+            Birinchi formula har bir qator uchun alohida hisoblanadi (row konteksti), ikkinchisi esa filter kontekstiga qarab barcha mos qatorlarni yig‘adi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Iterator funksiyalar va VAR -->
+      <div class='mt-6 grid gap-5 md:grid-cols-2'>
+        <div class='space-y-2 rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-700 shadow-sm'>
+          <p class='text-sm font-semibold text-slate-900'>Iterator (X bilan tugaydigan) funksiyalar</p>
+          <p>Iterator funksiyalar har bir qator bo‘yicha aylanib chiqib, natijani yig‘adi. Masalan: <span class='font-semibold'>SUMX, AVERAGEX, MINX, MAXX</span>.</p>
+          <pre class='code-scrollbar mt-2 overflow-x-auto rounded-lg bg-slate-900/90 p-3 text-[11px] text-emerald-100'><code>
+Total Sales (SUMX bilan) =
+SUMX (
+    'FactSales',
+    'FactSales'[Quantity] * 'FactSales'[UnitPrice]
+)
+          </code></pre>
+          <ul class='mt-2 list-disc space-y-1 pl-4'>
+            <li>Murakkab ifodalarni qator bo‘yicha hisoblash kerak bo‘lsa, SUM emas, SUMX ishlatiladi.</li>
+            <li>FILTER funksiyasi bilan birga ishlaganda juda kuchli kombinatsiyalar paydo bo‘ladi.</li>
+          </ul>
+        </div>
+
+        <div class='space-y-2 rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-700 shadow-sm'>
+          <p class='text-sm font-semibold text-slate-900'>VAR va RETURN yordamida kodni soddalashtirish</p>
+          <p>VAR orqali oraliq natijalarni saqlab, RETURN bilan qaytarish DAX ni o‘qishni osonlashtiradi va xatoni kamaytiradi.</p>
+          <pre class='code-scrollbar mt-2 overflow-x-auto rounded-lg bg-slate-900/90 p-3 text-[11px] text-emerald-100'><code>
+Margin % =
+VAR Sales = [Total Sales]
+VAR Cost  = [Total Cost]
+VAR Margin = Sales - Cost
+RETURN
+DIVIDE ( Margin, Sales )
+          </code></pre>
+          <ul class='mt-2 list-disc space-y-1 pl-4'>
+            <li>Bir xil ifodani bir necha marta yozish o‘rniga VAR da saqlang.</li>
+            <li>Murakkab CALCULATE va FILTER ichida VAR ishlatish debuggingni ancha osonlashtiradi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tez-tez uchraydigan DAX xatolari -->
+      <div class='mt-6 rounded-2xl border border-rose-100 bg-rose-50/80 p-4 text-xs text-rose-900 shadow-sm'>
+        <p class='text-sm font-semibold'>DAX yozishda tez-tez uchraydigan xatolar</p>
+        <ul class='mt-2 space-y-1.5'>
+          <li>✖ Har bir hisob-kitobni calculated column sifatida yozish. ✔ Asosiy natijalar uchun measure ishlating.</li>
+          <li>✖ Relationship noto‘g‘ri yo‘nalishda yoki many-to-many qilib qo‘yish. ✔ Odatda dimension → fact, one-to-many bo‘lsin.</li>
+          <li>✖ Foiz yoki ulush hisobida ALL ishlatmaslik. ✔ “Umumiy summaga nisbatan” deyilgan joyda ALL bilan umumiy kontekstni tiklang.</li>
+          <li>✖ Sana jadvali o‘rniga oddiy sana ustunidan foydalanish. ✔ To‘liq <span class='font-semibold'>Date table</span> yarating va uni Date table sifatida belgilab qo‘ying.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Vizualizatsiya -->
+    <section id='vizual' class='mb-16 scroll-mt-24'>
+      <h2 class='text-xl font-bold text-slate-900 sm:text-2xl'>Vizualizatsiya va dizayn qoidalari</h2>
+      <p class='mt-2 text-sm text-slate-600'>
+        Yaxshi data model va kuchli DAX ham yetarli emas. Natijani foydalanuvchi tez tushunishi uchun grafiklar ham to‘g‘ri tanlanishi va dizayn toza bo‘lishi kerak.
+      </p>
+
+      <div class='mt-5 grid gap-5 md:grid-cols-3'>
+        <div class='rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-700 shadow-sm'>
+          <p class='text-sm font-semibold text-slate-900'>Tavsiya etiladigan vizual turlari</p>
+          <ul class='mt-2 space-y-1'>
+            <li>• Vaqt bo‘yicha trendlar uchun line chart.</li>
+            <li>• Toifalar bo‘yicha taqqoslash uchun bar chart.</li>
+            <li>• Ulushlar uchun stacked bar yoki waterfall.</li>
+            <li>• Mijoz yoki mahsulot bo‘yicha reyting uchun top N bar chart.</li>
+          </ul>
+        </div>
+
+        <div class='rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-700 shadow-sm'>
+          <p class='text-sm font-semibold text-slate-900'>Qaysi narsalardan qochish kerak</p>
+          <ul class='mt-2 space-y-1'>
+            <li>• Juda ko‘p ranglardan foydalanish.</li>
+            <li>• Keraksiz 3D grafiklar.</li>
+            <li>• Bitta sahifaga juda ko‘p vizual qo‘yish.</li>
+            <li>• Fon rasmlari va bezaklar bilan ma‘lumotni yashirib yuborish.</li>
+          </ul>
+        </div>
+
+        <div class='rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4 text-xs text-emerald-900 shadow-sm'>
+          <p class='text-sm font-semibold text-emerald-900'>Amaliy dizayn maslahatlari</p>
+          <ul class='mt-2 space-y-1'>
+            <li>✔ Asosiy rang palitrasi sifatida 2–3 ta rang tanlang.</li>
+            <li>✔ Har bir sahifaga bitta asosiy savol bering: Bu sahifa nimani ko‘rsatishi kerak.</li>
+            <li>✔ Eng muhim ko‘rsatkichlarni ustiga kpi karta ko‘rinishida joylashtiring.</li>
+            <li>✔ Slicerlarni chap yoki yuqori qismga tartib bilan joylashtiring.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Amaliy loyihalar -->
+    <section id='loyihalar' class='mb-16 scroll-mt-24'>
+      <h2 class='text-xl font-bold text-slate-900 sm:text-2xl'>Amaliy loyihalar g‘oyalari</h2>
+      <p class='mt-2 text-sm text-slate-600'>
+        Quyidagi loyihalar orqali nazariyani mustahkamlashingiz mumkin. Har bir loyiha uchun avval data modelni chizing, keyin DAX measurelarni rejalashtiring.
+      </p>
+
+      <div class='mt-5 grid gap-5 md:grid-cols-3'>
+        <div class='rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-700 shadow-sm'>
+          <p class='text-sm font-semibold text-slate-900'>Savdo (Sales) dashboard</p>
+          <ul class='mt-2 space-y-1'>
+            <li>• KPI: jami savdo, o‘tgan yilga nisbatan o‘sish, marja.</li>
+            <li>• Trend: yil, chorak, oy bo‘yicha savdo.</li>
+            <li>• Top 10 mahsulot va mijozlar.</li>
+            <li>• Hududlar bo‘yicha taqsimot.</li>
+          </ul>
+        </div>
+        <div class='rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-700 shadow-sm'>
+          <p class='text-sm font-semibold text-slate-900'>Moliyaviy (Finance) dashboard</p>
+          <ul class='mt-2 space-y-1'>
+            <li>• Daromad, xarajat va foyda dinamikasi.</li>
+            <li>• Budjet va fakt taqqoslash.</li>
+            <li>• Kategoriya va markazlar bo‘yicha kesim.</li>
+            <li>• Cash flow vizualizatsiyasi.</li>
+          </ul>
+        </div>
+        <div class='rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-700 shadow-sm'>
+          <p class='text-sm font-semibold text-slate-900'>HR / Kadrlar dashboard</p>
+          <ul class='mt-2 space-y-1'>
+            <li>• Hodimlar soni, tarkib, gender va yosh bo‘yicha taqsimot.</li>
+            <li>• Turnover (ishdan ketish) ko‘rsatkichi.</li>
+            <li>• O‘rtacha ish haqi va o‘sish dinamikasi.</li>
+            <li>• Bo‘limlar bo‘yicha samaradorlik ko‘rsatkichlari.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cheat sheet -->
+    <section id='cheatsheet' class='mb-16 scroll-mt-24'>
+      <h2 class='text-xl font-bold text-slate-900 sm:text-2xl'>Power BI va DAX cheat sheet</h2>
+      <p class='mt-2 text-sm text-slate-600'>
+        Quyidagi qisqa konspektlar eng ko‘p ishlatiladigan amallarni tez eslab qolish uchun.
+      </p>
+
+      <div class='mt-5 grid gap-5 md:grid-cols-2'>
+        <div class='rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-700 shadow-sm'>
+          <p class='text-sm font-semibold text-slate-900'>DAX patternlar (andazalar)</p>
+          <pre class='code-scrollbar mt-2 overflow-x-auto rounded-lg bg-slate-900/90 p-3 text-[11px] text-emerald-100'><code>
+Running Total = 
+CALCULATE (
+    [Total Sales],
+    FILTER (
+        ALL ( 'DimDate'[Date] ),
+        'DimDate'[Date] &lt;= MAX ( 'DimDate'[Date] )
+    )
+)
+
+YoY Growth % = 
+DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )
+
+Top 5 Products Sales = 
+CALCULATE (
+    [Total Sales],
+    TOPN ( 5, VALUES ( 'DimProduct'[ProductName] ), [Total Sales] )
+)
+
+Percent of Total Sales = 
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], ALL ( 'DimProduct' ) )
+)
+
+Rolling 12M Sales = 
+CALCULATE (
+    [Total Sales],
+    DATESINPERIOD ( 'DimDate'[Date], MAX ( 'DimDate'[Date] ), -12, MONTH )
+)
+          </code></pre>
+        </div>
+
+        <div class='rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-700 shadow-sm'>
+          <p class='text-sm font-semibold text-slate-900'>Power BI amaliy cheat sheet</p>
+          <ul class='mt-2 space-y-1'>
+            <li>• Ma‘lumotni har doim Data view emas, Model view nuqtai nazaridan o‘ylang.</li>
+            <li>• Barcha measurelarni bitta Measure jadvalida saqlang (mantiqiy tartib uchun).</li>
+            <li>• Performance Analyzer paneli orqali sekin ishlayotgan vizualni aniqlang.</li>
+            <li>• Aggregation va summarizationni imkon qadar server (SQL) tomoniga bering.</li>
+            <li>• Katta datasetlar uchun Import o‘rniga DirectQuery yoki mixed mode ni ko‘rib chiqing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id='faq' class='mb-16 scroll-mt-24'>
+      <h2 class='text-xl font-bold text-slate-900 sm:text-2xl'>Tez-tez so‘raladigan savollar</h2>
+      <p class='mt-2 text-sm text-slate-600'>Savollar ustiga bosib javobni ko‘rishingiz mumkin.</p>
+
+      <div class='mt-4 space-y-2'>
+        <div class='rounded-2xl border border-slate-200 bg-white'>
+          <button class='faq-toggle flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-sm font-medium text-slate-900'>
+            <span>Power BI ni o‘rganish uchun oldindan qanday bilim kerak?</span>
+            <span class='text-slate-400'>+</span>
+          </button>
+          <div class='faq-content hidden border-t border-slate-100 px-4 pb-4 text-xs text-slate-700'>
+            Excelning asosiy funksiyalari (SUM, IF va hokazo), pivot table va oddiy formulalarni tushunish katta yordam beradi. Lekin dasturlash bo‘yicha chuqur bilim bo‘lishi shart emas.
+          </div>
+        </div>
+
+        <div class='rounded-2xl border border-slate-200 bg-white'>
+          <button class='faq-toggle flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-sm font-medium text-slate-900'>
+            <span>DAX ni qanchada o‘rganish mumkin?</span>
+            <span class='text-slate-400'>+</span>
+          </button>
+          <div class='faq-content hidden border-t border-slate-100 px-4 pb-4 text-xs text-slate-700'>
+            Har kuni amaliy mashq qilgan holda 1–2 oy ichida asosiy funksiyalar, filter konteksti va CALCULATE ni yaxshi o‘zlashtirish mumkin. Murakkab patternlar uchun esa ko‘proq tajriba kerak bo‘ladi.
+          </div>
+        </div>
+
+        <div class='rounded-2xl border border-slate-200 bg-white'>
+          <button class='faq-toggle flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-sm font-medium text-slate-900'>
+            <span>Power BI Desktop bepulmi?</span>
+            <span class='text-slate-400'>+</span>
+          </button>
+          <div class='faq-content hidden border-t border-slate-100 px-4 pb-4 text-xs text-slate-700'>
+            Ha, Power BI Desktopni Microsoftning rasmiy saytida yoki Microsoft Store orqali bepul yuklab olish mumkin. Pullik qism asosan Power BI Service da reportlarni ulashish va enterprise funksiyalar uchun.
+          </div>
+        </div>
+
+        <div class='rounded-2xl border border-slate-200 bg-white'>
+          <button class='faq-toggle flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-sm font-medium text-slate-900'>
+            <span>Ingliz tilini bilmasam ham Power BI ni o‘rgansam bo‘ladimi?</span>
+            <span class='text-slate-400'>+</span>
+          </button>
+          <div class='faq-content hidden border-t border-slate-100 px-4 pb-4 text-xs text-slate-700'>
+            Ha, mumkin. Menyular inglizcha bo‘lsa ham, tugmalarning o‘rni va ma‘nolarini amaliyot orqali yodlab olish mumkin. Lekin rasmiy dokumentatsiya va jahon tajribasidan foydalanish uchun ingliz tilini asta-sekin o‘rganib borish juda foydali.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini quiz -->
+    <section id='quiz' class='mb-16 scroll-mt-24'>
+      <h2 class='text-xl font-bold text-slate-900 sm:text-2xl'>Mini test: bilimlaringizni tekshiring</h2>
+      <p class='mt-2 text-sm text-slate-600'>
+        Har bir savolga bitta to‘g‘ri javob bor. Oxirida natijangizni ko‘rasiz.
+      </p>
+
+      <div class='mt-4 grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-800 shadow-sm md:grid-cols-2'>
+        <div class='space-y-3'>
+          <div class='quiz-question rounded-xl border border-slate-200 bg-slate-50 p-3' data-correct='b'>
+            <p class='text-[13px] font-semibold text-slate-900'>1. Qaysi komponentda data model va DAX measurelar yoziladi?</p>
+            <div class='mt-2 space-y-1'>
+              <label class='flex items-center gap-2'><input type='radio' name='q1' value='a' class='h-3 w-3' /> <span>Power BI Service</span></label>
+              <label class='flex items-center gap-2'><input type='radio' name='q1' value='b' class='h-3 w-3' /> <span>Power BI Desktop</span></label>
+              <label class='flex items-center gap-2'><input type='radio' name='q1' value='c' class='h-3 w-3' /> <span>Power BI Mobile</span></label>
+            </div>
+          </div>
+
+          <div class='quiz-question rounded-xl border border-slate-200 bg-slate-50 p-3' data-correct='c'>
+            <p class='text-[13px] font-semibold text-slate-900'>2. Qaysi jadval turida odatda eng ko‘p qator bo‘ladi?</p>
+            <div class='mt-2 space-y-1'>
+              <label class='flex items-center gap-2'><input type='radio' name='q2' value='a' class='h-3 w-3' /> <span>DimDate</span></label>
+              <label class='flex items-center gap-2'><input type='radio' name='q2' value='b' class='h-3 w-3' /> <span>DimProduct</span></label>
+              <label class='flex items-center gap-2'><input type='radio' name='q2' value='c' class='h-3 w-3' /> <span>FactSales</span></label>
+            </div>
+          </div>
+
+          <div class='quiz-question rounded-xl border border-slate-200 bg-slate-50 p-3' data-correct='a'>
+            <p class='text-[13px] font-semibold text-slate-900'>3. Qaysi DAX funksiyasi filter kontekstini o‘zgartirish uchun ishlatiladi?</p>
+            <div class='mt-2 space-y-1'>
+              <label class='flex items-center gap-2'><input type='radio' name='q3' value='a' class='h-3 w-3' /> <span>CALCULATE</span></label>
+              <label class='flex items-center gap-2'><input type='radio' name='q3' value='b' class='h-3 w-3' /> <span>SUM</span></label>
+              <label class='flex items-center gap-2'><input type='radio' name='q3' value='c' class='h-3 w-3' /> <span>CONCATENATE</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class='space-y-3'>
+          <div class='quiz-question rounded-xl border border-slate-200 bg-slate-50 p-3' data-correct='b'>
+            <p class='text-[13px] font-semibold text-slate-900'>4. Qaysi variant to‘g‘ri: measure va calculated column haqida?</p>
+            <div class='mt-2 space-y-1'>
+              <label class='flex items-center gap-2'><input type='radio' name='q4' value='a' class='h-3 w-3' /> <span>Har ikkisi ham fayl hajmini oshiradi.</span></label>
+              <label class='flex items-center gap-2'><input type='radio' name='q4' value='b' class='h-3 w-3' /> <span>Calculated column faylda saqlanadi, measure esa faqat hisoblash vaqtida olinadi.</span></label>
+              <label class='flex items-center gap-2'><input type='radio' name='q4' value='c' class='h-3 w-3' /> <span>Measure faqat Power Query da ishlaydi.</span></label>
+            </div>
+          </div>
+
+          <div class='quiz-question rounded-xl border border-slate-200 bg-slate-50 p-3' data-correct='c'>
+            <p class='text-[13px] font-semibold text-slate-900'>5. Qaysi funksiya o‘tgan yilning aynan shu davrini hisoblashda yordam beradi?</p>
+            <div class='mt-2 space-y-1'>
+              <label class='flex items-center gap-2'><input type='radio' name='q5' value='a' class='h-3 w-3' /> <span>DATEADD</span></label>
+              <label class='flex items-center gap-2'><input type='radio' name='q5' value='b' class='h-3 w-3' /> <span>ALL</span></label>
+              <label class='flex items-center gap-2'><input type='radio' name='q5' value='c' class='h-3 w-3' /> <span>SAMEPERIODLASTYEAR</span></label>
+            </div>
+          </div>
+
+          <div class='rounded-xl border border-slate-200 bg-slate-50 p-3'>
+            <button id='check-quiz' class='inline-flex items-center justify-center rounded-full bg-primary-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-primary-700'>
+              Natijani ko‘rish
+            </button>
+            <p id='quiz-result' class='mt-2 text-[13px] font-semibold text-slate-800'></p>
+            <p class='mt-1 text-[11px] text-slate-500'>Agar xato javob bo‘lsa, tegishli bo‘limga qaytib konspektni yana bir bor ko‘rib chiqing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class='border-t border-slate-200 bg-white'>
+    <div class='mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between'>
+      <div class='flex items-center gap-2'>
+        <div class='flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-[11px] font-bold text-white'>ST</div>
+        <div>
+          <p class='text-[13px] font-semibold text-slate-800'>Saddam Teacher • Power BI &amp; DAX</p>
+          <p>O‘rganish – eng yaxshi sarmoya. Har kuni oz bo‘lsa ham oldinga qadam tashlang.</p>
+        </div>
+      </div>
+      <div class='space-y-1 sm:text-right'>
+        <p>Bu sahifani brauzeringizda saqlab qo‘ying va kerak bo‘lganda tez-tez qayta ko‘rib chiqing.</p>
+        <p class='text-[11px]'>Amaliy video darslar, fayllar va yangilanishlar uchun ijtimoiy tarmoqlarda Saddam Teacher nomini qidirishingiz mumkin.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobil menyu
+    const mobileToggle = document.getElementById('mobile-nav-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (mobileToggle && mobileNav) {
+      mobileToggle.addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+      });
+
+      mobileNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.add('hidden');
+        });
+      });
+    }
+
+    // Scroll bo‘yicha nav linklarni aktiv qilish
+    const navLinks = document.querySelectorAll('[data-nav-link]');
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+    function onScrollSpy() {
+      const scrollPos = window.scrollY + 120;
+      let currentId = null;
+      for (const section of sections) {
+        if (section.offsetTop <= scrollPos && section.offsetTop + section.offsetHeight > scrollPos) {
+          currentId = section.id;
+          break;
+        }
+      }
+      navLinks.forEach((link) => {
+        const href = link.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const id = href.substring(1);
+        if (id === currentId) {
+          link.classList.add('text-primary-600');
+        } else {
+          link.classList.remove('text-primary-600');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', onScrollSpy);
+    window.addEventListener('load', onScrollSpy);
+
+    // Qidiruv: mini konspektlar
+    const searchInput = document.getElementById('topic-search');
+    const topicPills = document.querySelectorAll('.topic-pill');
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.trim().toLowerCase();
+        topicPills.forEach((pill) => {
+          const topic = (pill.getAttribute('data-topic') || '').toLowerCase();
+          if (!query || topic.includes(query)) {
+            pill.classList.remove('hidden');
+          } else {
+            pill.classList.add('hidden');
+          }
+        });
+      });
+    }
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const content = btn.parentElement.querySelector('.faq-content');
+        const icon = btn.querySelector('span:last-child');
+        const isHidden = content.classList.contains('hidden');
+        document.querySelectorAll('.faq-content').forEach((c) => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-toggle span:last-child').forEach((s) => (s.textContent = '+'));
+        if (isHidden) {
+          content.classList.remove('hidden');
+          if (icon) icon.textContent = '−';
+        } else {
+          content.classList.add('hidden');
+          if (icon) icon.textContent = '+';
+        }
+      });
+    });
+
+    // Mini test
+    const quizButton = document.getElementById('check-quiz');
+    const quizResult = document.getElementById('quiz-result');
+
+    if (quizButton && quizResult) {
+      quizButton.addEventListener('click', () => {
+        const questions = document.querySelectorAll('.quiz-question');
+        let correct = 0;
+        let total = 0;
+
+        questions.forEach((q) => {
+          total += 1;
+          const correctValue = q.getAttribute('data-correct');
+          const checked = q.querySelector('input[type="radio"]:checked');
+
+          q.classList.remove('border-emerald-400', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50');
+
+          if (checked && checked.value === correctValue) {
+            correct += 1;
+            q.classList.add('border-emerald-400', 'bg-emerald-50');
+          } else if (checked) {
+            q.classList.add('border-rose-400', 'bg-rose-50');
+          }
+        });
+
+        quizResult.textContent = 'Natijangiz: ' + correct + ' / ' + total + '. ' +
+          (correct === total
+            ? 'Ajoyib! Power BI va DAX asoslarini juda yaxshi bilasiz.'
+            : correct >= Math.ceil(total * 0.7)
+            ? 'Yaxshi natija. Biroz takrorlasangiz yanada kuchli bo‘lasiz.'
+            : 'Hali o‘rganish uchun imkoniyat ko‘p. Yuqoridagi bo‘limlarni yana bir marotaba o‘qib chiqing.');
+      });
+    }
+  </script>
+</body>
+</html>
